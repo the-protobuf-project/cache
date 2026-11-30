@@ -7,8 +7,8 @@
 // database: bookstore_db
 // schema:   bookstore_v1
 //
-// annotations: entity.v1 v1.8.0, cache.v1 dev
-// engine:      protokit v1.4.0
+// annotations: entity.v1 v1.9.1, cache.v1 dev
+// engine:      protokit v1.4.1
 // runtime:     github.com/the-protobuf-project/runtime-go/cache
 //
 // cache — https://github.com/the-protobuf-project/cache
