@@ -2,6 +2,7 @@
 name = "cache-rust-example"
 version = "0.0.0"
 edition = "2024"
+license = "Apache-2.0"
 publish = false
 description = "Compiles protoc-gen-cache's lang=rust golden output against runtime-rs and tests it"
 
