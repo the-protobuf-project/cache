@@ -1155,10 +1155,9 @@ unit test here and were caught only by running the generated code against Redis
 and reading the keyspace back. A generator's tests prove its output is consistent
 with itself; nothing but a real backend proves it is right.
 
-Tagging `v*` runs GoReleaser and `buf push`. Dependabot pull requests merge
-themselves once every check passes — see
-[.github/AUTOMATION.md](.github/AUTOMATION.md) for how that gate works and why it
-does not use GitHub's native auto-merge.
+Tagging `v*` runs GoReleaser and `buf push`. Dependabot pull requests are not
+auto-merged: walle (the tpp-walle GitHub App) routes them to Infra & Devops, and
+a person merges once CI is green. See [.github/AUTOMATION.md](.github/AUTOMATION.md).
 
 Both the vocabulary and the examples pass
 [api-linter](https://github.com/googleapis/api-linter) with one suppression, in
