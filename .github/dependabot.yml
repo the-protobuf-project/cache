@@ -57,7 +57,7 @@ updates:
       - 'go'
       - 'examples'
     groups:
-      examples-minor-and-patch:
+      go-minor-and-patch:
         patterns: ['*']
         update-types: ['minor', 'patch']
 
@@ -82,6 +82,6 @@ updates:
       - 'dependencies'
       - 'ci'
     groups:
-      actions:
+      actions-minor-and-patch:
         patterns: ['*']
         update-types: ['minor', 'patch']
