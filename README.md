@@ -1130,7 +1130,8 @@ Two module-graph facts will bite you if you touch `go.mod`, both in finding 5 of
   a nested module, it was deleted, and its old commits are still resolvable — so
   requiring it puts two modules in the graph that both contain that package and
   every build fails with `ambiguous import`. Require `store`; the package comes
-  from the root module now.
+  from the root module now. An indirect `store/plugin/entity v0.1.0` is expected:
+  store requires that tombstone release, which has no packages.
 - **`examples/go.mod` needs its three `replace` lines.** `runtime-go` is untagged,
   and `runtime-go/cache` replaces its siblings in its own go.mod, which Go ignores
   in a dependency. A `require` cannot substitute: a pseudo-version of `v0.0.0`

@@ -127,24 +127,34 @@ jobs:
         run: go build ./... && go vet ./... && go test ./...
 
       # The ghost module. store/plugin/entity was a nested module, it was
-      # deleted, and its old commits are still resolvable — so requiring it puts
-      # two modules in the graph that both contain that package and every build
-      # fails with `ambiguous import`. `go mod tidy` from a thin go.mod is how it
-      # gets reintroduced, which makes this worth asserting rather than
-      # remembering.
+      # deleted, and its old commits are still resolvable — so requiring one of
+      # them puts two modules in the graph that both contain that package and
+      # every build fails with `ambiguous import`. `go mod tidy` from a thin
+      # go.mod is how it gets reintroduced, which makes this worth asserting
+      # rather than remembering.
+      #
+      # Since v1.10.0 store itself requires plugin/entity v0.1.0, a tombstone
+      # release with no packages, so that version is expected in the graph and
+      # can never make an import ambiguous. Only the old v0.0.0 pseudo-versions
+      # fail the check.
       - name: The deleted entity module is not in the graph
         env:
           GOWORK: off
         run: |
-          if go list -m all | grep -q '^github.com/the-protobuf-project/store/plugin/entity '; then
-            echo "::error::go.mod requires github.com/the-protobuf-project/store/plugin/entity."
-            echo "That module was deleted upstream and folded into the store root, but its old"
-            echo "commits still resolve — so requiring it makes every build fail with"
-            echo "'ambiguous import'. Require github.com/the-protobuf-project/store instead."
-            echo "See docs/boundary-findings.md, finding 5."
-            exit 1
-          fi
-          echo "clean: entity resolves from the store root module"
+          v="$(go list -m all | awk '$1 == "github.com/the-protobuf-project/store/plugin/entity" { print $2 }')"
+          case "$v" in
+            "")
+              echo "clean: entity resolves from the store root module" ;;
+            v0.0.0-*)
+              echo "::error::the graph has github.com/the-protobuf-project/store/plugin/entity $v."
+              echo "That module was deleted upstream and folded into the store root, but its old"
+              echo "commits still resolve — so requiring one makes every build fail with"
+              echo "'ambiguous import'. Require github.com/the-protobuf-project/store instead."
+              echo "See docs/boundary-findings.md, finding 5."
+              exit 1 ;;
+            *)
+              echo "clean: entity resolves from the store root module; plugin/entity $v is store's tombstone" ;;
+          esac
 
   integration:
     name: Integration (Redis)

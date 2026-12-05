@@ -32,11 +32,15 @@
 // this repository no longer needs a workspace to build. See
 // docs/boundary-findings.md, finding 5.
 //
-// One requirement must never appear below: github.com/the-protobuf-project/store/plugin/entity.
+// Never require an old pseudo-version of github.com/the-protobuf-project/store/plugin/entity.
 // It was a nested module once, and old commits of it are still resolvable, so
-// adding it puts two modules in the graph that both contain plugin/entity and
+// one of them puts two modules in the graph that both contain plugin/entity and
 // every build fails with `ambiguous import`. The package comes from the store
 // root module now. Require store, never the nested path.
+//
+// The indirect plugin/entity v0.1.0 below is the exception, and it is store's
+// doing: since v1.10.0 store requires that tombstone release, which has no
+// packages, so every consumer is lifted past the old pseudo-versions.
 //
 module github.com/the-protobuf-project/cache
 
@@ -44,7 +48,7 @@ go 1.26.5
 
 require (
 	github.com/the-protobuf-project/protokit v1.4.3
-	github.com/the-protobuf-project/store v1.9.1
+	github.com/the-protobuf-project/store v1.10.1
 	google.golang.org/genproto/googleapis/api v0.0.0-20261110000943-09e21b237f2c
 	google.golang.org/protobuf v1.36.12
 	gopkg.in/yaml.v3 v3.0.1
@@ -54,7 +58,8 @@ require (
 	github.com/agnivade/levenshtein v1.2.2 // indirect
 	github.com/bufbuild/protocompile v0.14.1 // indirect
 	github.com/kr/text v0.2.0 // indirect
-	github.com/the-protobuf-project/telemetry/telemetry-go v1.3.3 // indirect
+	github.com/the-protobuf-project/store/plugin/entity v0.1.0 // indirect
+	github.com/the-protobuf-project/telemetry/telemetry-go v1.4.0 // indirect
 	github.com/vektah/gqlparser/v2 v2.5.64 // indirect
 	golang.org/x/net v0.62.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect

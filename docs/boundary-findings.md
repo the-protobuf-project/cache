@@ -185,6 +185,11 @@ graph, tidy resolves the package from it and adds nothing. CI asserts it, in
 `test.yaml`'s "Modules build standalone" job, rather than leaving it to be
 remembered.
 
+Since store v1.10.0 the graph does hold `store/plugin/entity`, at v0.1.0, and
+that is the fix rather than the trap: store requires that tombstone release,
+which has no packages, so every consumer is lifted past the old pseudo-versions.
+The CI guard fails only on a `v0.0.0-` pseudo-version.
+
 ### What is still unpublished
 
 `runtime-go` — cache, ulid, observability, telemetry. Only `examples/` needs any
