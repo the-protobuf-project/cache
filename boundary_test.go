@@ -73,8 +73,10 @@ var allowedPrefixes = []string{
 	"google.golang.org/protobuf",
 	"google.golang.org/genproto/googleapis/api",
 
-	// This plugin's own vocabulary.
+	// This plugin's own vocabulary, and the Buf SDK package its stubs forward to
+	// (store#87: the SDK owns the only registration of cache.v1).
 	"github.com/the-protobuf-project/cache/plugin/pb/cachepbv1",
+	"buf.build/gen/go/the-protobuf-project/cache/protocolbuffers/go/cache/v1",
 
 	// The neutral vocabulary, and the shared reader over it. Importing this is
 	// the mechanism, not a convenience — see Readers in reader.go.
