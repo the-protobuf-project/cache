@@ -79,11 +79,21 @@ jobs:
       - name: buf format
         run: buf format --diff --exit-code
 
-      - name: Generated stubs up to date
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      # cachepbv1 forwards to the Buf SDK, which owns the only registration of
+      # these protos (store#87). Two things can go stale: the forwarding file,
+      # and the SDK version pinned in go.mod, which must have been generated
+      # from the protos in protobuf/.
+      - name: Forwarding stubs up to date
         run: |
-          buf generate
+          go generate ./plugin/pb/...
           git diff --exit-code -- plugin/pb/ \
-            || (echo "::error::generated stubs are stale — run 'buf generate' and commit" && exit 1)
+            || (echo "::error::forwarding stubs are stale — run 'go generate ./plugin/pb/...' and commit" && exit 1)
+          buf build protobuf --exclude-source-info -o "$RUNNER_TEMP/image.binpb"
+          STUBS_IMAGE="$RUNNER_TEMP/image.binpb" go test -count=1 ./plugin/pb/cachepbv1/
 
   aip:
     name: Lint (AIP)
