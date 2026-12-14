@@ -6,8 +6,8 @@ module github.com/the-protobuf-project/cache/examples
 go 1.26.5
 
 require (
-	github.com/the-protobuf-project/runtime-go/cache v0.0.0-20261119045748-6f3114a7f8c3
-	github.com/the-protobuf-project/runtime-go/database v0.0.0-20261119045748-6f3114a7f8c3
+	github.com/the-protobuf-project/runtime-go/cache v0.1.0
+	github.com/the-protobuf-project/runtime-go/database v0.1.0
 	gorm.io/gorm v1.31.2
 )
 
@@ -16,7 +16,7 @@ require (
 	github.com/jinzhu/inflection v1.0.0 // indirect
 	github.com/jinzhu/now v1.1.5 // indirect
 	github.com/oklog/ulid/v2 v2.1.2 // indirect
-	github.com/redis/go-redis/v9 v9.23.0 // indirect
+	github.com/redis/go-redis/v9 v9.24.1 // indirect
 	github.com/the-protobuf-project/runtime-go/telemetry v0.0.0-20261118052056-98385b147b4d // indirect
 	github.com/the-protobuf-project/runtime-go/ulid v0.0.0-20261118052056-98385b147b4d // indirect
 	go.uber.org/atomic v1.12.0 // indirect
