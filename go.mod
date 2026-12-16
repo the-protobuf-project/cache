@@ -48,7 +48,7 @@ go 1.26.5
 
 require (
 	buf.build/gen/go/the-protobuf-project/cache/protocolbuffers/go v1.36.12-20261205105023-cef6d5e4af98.2
-	github.com/the-protobuf-project/protokit v1.4.3
+	github.com/the-protobuf-project/protokit v1.4.6
 	github.com/the-protobuf-project/store v1.10.1
 	google.golang.org/genproto/googleapis/api v0.0.0-20261110000943-09e21b237f2c
 	google.golang.org/protobuf v1.36.12
