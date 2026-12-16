@@ -48,14 +48,16 @@ go 1.26.5
 
 require (
 	buf.build/gen/go/the-protobuf-project/cache/protocolbuffers/go v1.36.12-20261205105023-cef6d5e4af98.2
-	github.com/the-protobuf-project/protokit v1.4.3
-	github.com/the-protobuf-project/store v1.10.1
+	github.com/the-protobuf-project/protokit v1.4.6
+	github.com/the-protobuf-project/store v1.12.0
 	google.golang.org/genproto/googleapis/api v0.0.0-20261110000943-09e21b237f2c
 	google.golang.org/protobuf v1.36.12
 	gopkg.in/yaml.v3 v3.0.1
 )
 
 require (
+	buf.build/gen/go/the-protobuf-project/store/grpc/go v1.6.2-00000000000000-892be01e8d45.1 // indirect
+	buf.build/gen/go/the-protobuf-project/store/protocolbuffers/go v1.36.12-00000000000000-892be01e8d45.2 // indirect
 	github.com/agnivade/levenshtein v1.2.2 // indirect
 	github.com/bufbuild/protocompile v0.14.1 // indirect
 	github.com/kr/text v0.2.0 // indirect
